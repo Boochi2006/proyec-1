@@ -1,101 +1,198 @@
----
-// =========================================================
-// Layout.astro · El "molde" que comparten TODAS las páginas
-// Aquí va lo que se repite: <head>, encabezado y pie.
-// Cada página solo envía su contenido a través del <slot />.
-// =========================================================
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-
-// Props: datos que cada página le envía al layout
-const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" } = Astro.props;
----
-
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={descripcion} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{titulo} | Tienda Austro</title>
-  </head>
-  <body>
-    <Header />
-
-    <main class="contenedor">
-      <!-- Aquí "cae" el contenido de cada página -->
-      <slot />
-    </main>
-
-    <Footer />
-  </body>
-</html>
-
-<!-- is:global: estos estilos aplican a TODO el sitio -->
-<style is:global>
-  :root {
-    --fondo: #fffaf3;
-    --tarjeta: #ffffff;
-    --texto: #2e2a26;
-    --suave: #6f665e;
-    --principal: #b5482f; /* terracota */
-    --paja: #f6e7c8;
-    --oscuro: #2e2a26;
-    --radio: 14px;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    font-family: system-ui, "Segoe UI", Arial, sans-serif;
-    background: var(--fondo);
-    color: var(--texto);
-    line-height: 1.6;
-  }
-
-  h1,
-  h2,
-  h3 {
-    line-height: 1.2;
-  }
-
-  img {
-    max-width: 100%;
-    height: auto; /* respeta la proporción aunque el <img> tenga height */
-    display: block;
-  }
-
-  .contenedor {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 24px 20px 48px;
-  }
-
-  /* Sistema de maquetación del catálogo: CSS Grid.
-     auto-fill + minmax: tantas columnas como quepan, mínimo 260px cada una. */
-  .grilla {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 24px;
-  }
-
-  .boton {
-    display: inline-block;
-    background: var(--principal);
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 999px;
-    text-decoration: none;
-    font-weight: 700;
-    border: none;
-    cursor: pointer;
-  }
-
-  .boton:hover {
-    background: var(--oscuro);
-  }
-</style>
+--- 
+import Header from "../components/Header.astro"; 
+import Footer from "../components/Footer.astro"; 
+const { 
+titulo, 
+descripcion = "Catálogo de productos en línea - Tienda Austro" 
+} = Astro.props; --- 
+<!doctype html> 
+<html lang="es"> 
+<head> 
+<meta charset="UTF-8" /> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+<meta name="description" content={descripcion} /> 
+<link rel="icon" href="/favicon.ico" /> 
+    <title>{titulo} | Tienda Austro</title> 
+  </head> 
+ 
+  <body> 
+    <Header /> 
+ 
+    <main class="contenedor"> 
+      <slot /> 
+    </main> 
+ 
+    <Footer /> 
+  </body> 
+</html> 
+ 
+<style is:global> 
+  :root { 
+    --fondo: #fffaf3; 
+    --tarjeta: #ffffff; 
+    --texto: #2e2a26; 
+    --suave: #6f665e; 
+    --principal: #b5482f; 
+    --paja: #f6e7c8; 
+    --oscuro: #2e2a26; 
+    --radio: 14px; 
+  } 
+ 
+  * { 
+    box-sizing: border-box; 
+  } 
+ 
+  html { 
+    min-height: 100%; 
+  } 
+ 
+  body { 
+    min-height: 100vh; 
+    margin: 0; 
+    display: flex; 
+    flex-direction: column; 
+    font-family: system-ui, "Segoe UI", Arial, sans-serif; 
+    background: var(--fondo); 
+    color: var(--texto); 
+    line-height: 1.6; 
+  } 
+ 
+  /* CORRECCIÓN DEL HEADER */ 
+  header.encabezado { 
+    width: 100%; 
+    background: var(--oscuro); 
+    color: white; 
+    padding: 14px 20px; 
+  } 
+ 
+  header .barra { 
+    max-width: 1100px; 
+    margin: 0 auto; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    gap: 20px; 
+  } 
+ 
+  header .marca { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    color: white; 
+    text-decoration: none; 
+    font-size: 1.2rem; 
+    font-weight: 800; 
+  } 
+ 
+  /* Ocultar la imagen rota del logo */ 
+  header .marca img { 
+    display: none; 
+  } 
+ 
+  header nav { 
+    display: block; 
+  } 
+ 
+  header .menu { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    list-style: none; 
+    margin: 0; 
+    padding: 0; 
+  } 
+ 
+  header .menu li { 
+    list-style: none; 
+  } 
+ 
+  header .menu a { 
+    display: block; 
+    color: white; 
+    text-decoration: none; 
+    padding: 8px 14px; 
+    border-radius: 999px; 
+  } 
+ 
+  header .menu a:hover, 
+  header .menu a.activo { 
+    background: var(--principal); 
+  } 
+ 
+  /* CORRECCIÓN DEL CONTENIDO */ 
+  main { 
+    width: 100%; 
+    flex: 1; 
+  } 
+ 
+  .contenedor { 
+    width: 100%; 
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 24px 20px 48px; 
+  } 
+ 
+  h1, h2, h3 { 
+    line-height: 1.2; 
+  } 
+ 
+  img { 
+    max-width: 100%; 
+    height: auto; 
+    display: block; 
+  } 
+ 
+  .grilla { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+    gap: 24px; 
+  } 
+ 
+  .boton { 
+    display: inline-block; 
+    background: var(--principal); 
+    color: white; 
+    padding: 10px 18px; 
+    border-radius: 999px; 
+    text-decoration: none; 
+    font-weight: 700; 
+    border: none; 
+    cursor: pointer; 
+  } 
+ 
+  .boton:hover { 
+    background: var(--oscuro); 
+  } 
+ 
+  /* CORRECCIÓN DEL FOOTER */ 
+  footer.pie { 
+    width: 100%; 
+    background: var(--oscuro); 
+    color: white; 
+    text-align: center; 
+    padding: 22px 20px; 
+    margin-top: auto; 
+  } 
+ 
+  footer.pie p { 
+    margin: 4px 0; 
+    font-size: 0.9rem; 
+  } 
+ 
+  /* ADAPTACIÓN A CELULARES */ 
+  @media (max-width: 480px) { 
+    header .barra { 
+      flex-direction: column; 
+      gap: 10px; 
+    } 
+ 
+    header .menu { 
+      flex-wrap: wrap; 
+      justify-content: center; 
+    } 
+ 
+    .grilla { 
+grid-template-columns: 1fr; 
+} 
+} 
+</style> 
