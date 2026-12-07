@@ -31,3 +31,71 @@ const { titulo, descripcion = "Artesanías de Cuenca y del Austro ecuatoriano" }
     <Footer />
   </body>
 </html>
+
+<!-- is:global: estos estilos aplican a TODO el sitio -->
+<style is:global>
+  :root {
+    --fondo: #fffaf3;
+    --tarjeta: #ffffff;
+    --texto: #2e2a26;
+    --suave: #6f665e;
+    --principal: #b5482f; /* terracota */
+    --paja: #f6e7c8;
+    --oscuro: #2e2a26;
+    --radio: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto; /* respeta la proporción aunque el <img> tenga height */
+    display: block;
+  }
+
+  .contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+
+  /* Sistema de maquetación del catálogo: CSS Grid.
+     auto-fill + minmax: tantas columnas como quepan, mínimo 260px cada una. */
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .boton {
+    display: inline-block;
+    background: var(--principal);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+  }
+
+  .boton:hover {
+    background: var(--oscuro);
+  }
+</style>

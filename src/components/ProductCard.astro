@@ -22,3 +22,61 @@ const precioTexto = `$${precio.toFixed(2)}`;
     </div>
   </div>
 </article>
+
+<style>
+  /* Flexbox en columna: el pie de la tarjeta siempre queda abajo */
+  .tarjeta {
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+  }
+
+  .tarjeta:hover {
+    transform: translateY(-4px);
+  }
+
+  .cuerpo {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .etiqueta {
+    align-self: flex-start;
+    background: var(--paja);
+    color: var(--principal);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  h3 {
+    margin: 4px 0 0;
+    font-size: 1.1rem;
+  }
+
+  .descripcion {
+    color: var(--suave);
+    margin: 0;
+    flex: 1;
+  }
+
+  .pie-tarjeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .precio {
+    font-size: 1.3rem;
+    color: var(--principal);
+  }
+</style>
