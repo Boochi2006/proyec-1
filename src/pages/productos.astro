@@ -1,0 +1,15 @@
+---
+// productos.astro · Catálogo completo → ruta "/productos"
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+---
+
+<Layout titulo="Productos" descripcion="Catálogo completo de artesanías de Tienda Austro">
+  <h1>Catálogo</h1>
+  <p class="contador">Mostrando {productos.length} productos</p>
+
+  <div class="grilla">
+    {productos.map((producto) => <ProductCard {...producto} />)}
+  </div>
+</Layout>

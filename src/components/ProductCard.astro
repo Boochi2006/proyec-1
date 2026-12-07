@@ -1,0 +1,24 @@
+---
+// ProductCard.astro · Tarjeta REUTILIZABLE de producto
+// Se escribe UNA vez y se usa para los 6 productos (o 600).
+// Recibe los datos por props desde la página que la usa.
+const { nombre, categoria, precio, imagen, descripcion } = Astro.props;
+
+// toFixed(2) siempre muestra dos decimales: 45 → "45.00"
+const precioTexto = `$${precio.toFixed(2)}`;
+---
+
+<article class="tarjeta">
+  <img src={imagen} alt={nombre} width="400" height="300" loading="lazy" />
+
+  <div class="cuerpo">
+    <span class="etiqueta">{categoria}</span>
+    <h3>{nombre}</h3>
+    <p class="descripcion">{descripcion}</p>
+
+    <div class="pie-tarjeta">
+      <strong class="precio">{precioTexto}</strong>
+      <button class="boton" type="button">Agregar</button>
+    </div>
+  </div>
+</article>
