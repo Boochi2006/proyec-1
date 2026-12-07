@@ -1,0 +1,33 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout titulo="Nosotros" descripcion="Conoce la historia de Tienda Austro">
+  <h1>Sobre nosotros</h1>
+  <p>
+    Tienda Austro nace en Cuenca con el propósito de dar a conocer el trabajo
+    de artesanos del Austro ecuatoriano. Cada pieza cuenta una historia de
+    tradición, paciencia y orgullo local.
+  </p>
+
+  <h2>¿Por qué elegirnos?</h2>
+
+  <div class="grilla">
+    <Beneficio
+      icono="🧶"
+      titulo="Hecho a mano"
+      texto="Todas nuestras piezas son elaboradas por artesanos locales con técnicas ancestrales."
+    />
+    <Beneficio
+      icono="🌿"
+      titulo="Materiales naturales"
+      texto="Usamos paja toquilla, cerámica, plata y textiles de origen sostenible."
+    />
+    <Beneficio
+      icono="🚚"
+      titulo="Envíos en Cuenca"
+      texto="Entregamos dentro de la ciudad de Cuenca de forma rápida y segura."
+    />
+  </div>
+</Layout>

@@ -62,4 +62,32 @@ export const productos = [
     descripcion: "Bolso tejido, resistente y perfecto para el mercado.",
     destacado: false,
   },
+  // === 3 productos nuevos ===
+  {
+    id: 7,
+    nombre: "Canasta de mimbre",
+    categoria: "Decoración",   // ← categoría NUEVA
+    precio: 18.5,
+    imagen: "/img/bolso.svg",
+    descripcion: "Canasta tejida a mano, ideal para organizar o decorar.",
+    destacado: true,
+  },
+  {
+    id: 8,
+    nombre: "Collar de chaquira",
+    categoria: "Joyería",
+    precio: 15.0,
+    imagen: "/img/aretes.svg",
+    descripcion: "Collar artesanal con chaquiras de colores del Austro.",
+    destacado: false,
+  },
+  {
+    id: 9,
+    nombre: "Poncho de lana",
+    categoria: "Textiles",
+    precio: 55.0,
+    imagen: "/img/poncho.svg",
+    descripcion: "Poncho de lana gruesa, cálido y tradicional de la sierra.",
+    destacado: false,
+  },
 ];
