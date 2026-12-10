@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+
+// Aquí filtras solo los destacados
+const destacados = productos.filter((p) => p.destacado);
+---
+
+<Layout>
+  <!-- Aquí va tu Hero o Welcome -->
+  
+  <section>
+    <h2>Productos Destacados</h2>
+    <div class="grilla">
+      {destacados.map((producto) => <ProductCard {...producto} />)}
+    </div>
+  </section>
+</Layout>

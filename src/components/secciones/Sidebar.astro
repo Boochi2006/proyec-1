@@ -1,0 +1,33 @@
+---
+// Sidebar.astro · Barra lateral del catálogo (<aside>)
+// Contenido complementario: categorías, promoción y atención al cliente.
+import { productos, categorias, crearSlug } from "../data/productos.js";
+---
+
+<aside class="lateral" aria-label="Categorías y promociones">
+  <nav class="bloque" aria-label="Categorías">
+    <h2>Categorías</h2>
+    <ul>
+      {
+        categorias.map((cat) => (
+          <li>
+            <a href={`#${crearSlug(cat)}`}>
+              {cat}
+              <span class="cuenta">{productos.filter((p) => p.categoria === cat).length}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="bloque promo">
+    <h2>Envío gratis</h2>
+    <p>En Cuenca, por compras desde <strong>$50</strong>.</p>
+  </div>
+
+  <div class="bloque">
+    <h2>Atención</h2>
+    <p>Lunes a sábado<br />9:00 a 18:00</p>
+  </div>
+</aside>

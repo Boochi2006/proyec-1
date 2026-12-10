@@ -1,0 +1,82 @@
+---
+// productos.astro · Catálogo completo → ruta "/productos"
+// SEMANA 9: página con BARRA LATERAL + CONTENIDO PRINCIPAL dividido por secciones.
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Sidebar from "../components/Sidebar.astro";
+import { productos, categorias, crearSlug } from "../data/productos.js";
+---
+
+<Layout titulo="Productos" descripcion="Catálogo completo de artesanías de Tienda Austro">
+  <div class="catalogo">
+    <header class="titulo-catalogo">
+      <h1>Catálogo</h1>
+      <p class="contador">Mostrando {productos.length} productos en {categorias.length} categorías</p>
+    </header>
+
+    <Sidebar />
+
+    <div class="principal">
+      {
+        categorias.map((cat) => (
+          <section class="seccion" id={crearSlug(cat)}>
+            <h2>{cat}</h2>
+            <div class="grilla">
+              {productos
+                .filter((p) => p.categoria === cat)
+                .map((producto) => (
+                  <ProductCard {...producto} />
+                ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* grid-template-areas: dibujamos la página con NOMBRES.
+     Fila 1: el título ocupa las dos columnas.
+     Fila 2: barra lateral a la izquierda, contenido a la derecha. */
+  .catalogo {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-areas:
+      "titulo  titulo"
+      "lateral principal";
+    gap: 8px 32px;
+    align-items: start;
+  }
+
+  .titulo-catalogo {
+    grid-area: titulo;
+  }
+
+  .catalogo :global(.lateral) {
+    grid-area: lateral;
+  }
+
+  .principal {
+    grid-area: principal;
+    min-width: 0; /* evita que la grilla empuje el ancho de la columna */
+  }
+
+  .contador {
+    color: var(--suave);
+    margin-top: -8px;
+    margin-bottom: 16px;
+  }
+
+  /* Celular: UNA columna. Solo cambiamos el "dibujo" de las áreas. */
+  @media (max-width: 800px) {
+    .catalogo {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "titulo"
+        "lateral"
+        "principal";
+      row-gap: 24px;
+    }
+  }
+</style>
