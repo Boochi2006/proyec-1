@@ -1,0 +1,50 @@
+---
+// Hero.astro · Sección de bienvenida del inicio
+// Es la primera sección que ve el cliente: mensaje + llamado a la acción.
+---
+
+<section class="hero seccion" id="inicio">
+  <div class="hero-texto">
+    <p class="antetitulo">Hecho a mano en el Austro</p>
+    <h1>Artesanías de Cuenca, directo a tu casa</h1>
+    <p>Sombreros de paja toquilla, cerámica, filigrana y textiles de artesanos de Cuenca, Sígsig, Chordeleg y Gualaceo.</p>
+    <a class="boton" href="/productos">Ver catálogo</a>
+  </div>
+  <img class="hero-img" src="/img/sombrero.svg" alt="Sombrero de paja toquilla" width="400" height="300" />
+</section>
+
+<style>
+  /* Flexbox: texto e imagen lado a lado; flex-wrap los apila en el celular */
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    background: var(--paja);
+    border-radius: var(--radio);
+    padding: 32px;
+    flex-wrap: wrap;
+  }
+
+  .hero-texto {
+    flex: 1 1 320px;
+  }
+
+  .hero-img {
+    flex: 1 1 280px;
+    max-width: 400px;
+    border-radius: var(--radio);
+  }
+
+  .antetitulo {
+    color: var(--principal);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin: 8px 0 12px;
+  }
+</style>

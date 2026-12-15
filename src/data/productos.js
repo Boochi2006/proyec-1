@@ -91,3 +91,17 @@ export const productos = [
     destacado: false,
   },
 ];
+// Convierte un texto en un "slug" para usarlo como id o ruta:
+// "Cerámica" → "ceramica" · "Joyería" → "joyeria"
+export function crearSlug(texto) {
+  return texto
+    .normalize("NFD") // separa la tilde de la letra: "é" → "e" + "´"
+    .replace(/[\u0300-\u036f]/g, "") // borra las tildes
+    .toLowerCase()
+    .replaceAll(" ", "-");
+}
+
+// Lista de categorías SIN repetir, sacada de los productos.
+// new Set() elimina los duplicados: si agregas un producto con una
+// categoría nueva, aparece sola en la barra lateral.
+export const categorias = [...new Set(productos.map((p) => p.categoria))];

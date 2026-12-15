@@ -1,0 +1,69 @@
+---
+// Categorias.astro · Sección que muestra las categorías como accesos directos
+// Cada tarjeta lleva a su sección del catálogo: /productos#ceramica
+import { productos, categorias, crearSlug } from "../../data/productos.js";
+
+// Para cada categoría: su nombre, su slug, cuántos productos tiene y una imagen
+const tarjetas = categorias.map((nombre) => {
+  const deEsta = productos.filter((p) => p.categoria === nombre);
+  return {
+    nombre,
+    slug: crearSlug(nombre),
+    cantidad: deEsta.length,
+    imagen: deEsta[0].imagen,
+  };
+});
+---
+
+<section class="seccion" id="categorias">
+  <h2>Compra por categoría</h2>
+  <div class="categorias">
+    {
+      tarjetas.map((cat) => (
+        <a class="categoria" href={`/productos#${cat.slug}`}>
+          <img src={cat.imagen} alt="" width="400" height="300" loading="lazy" />
+          <span class="nombre">{cat.nombre}</span>
+          <span class="cantidad">
+            {cat.cantidad} {cat.cantidad === 1 ? "producto" : "productos"}
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  /* Grid de columnas más pequeñas que el catálogo: mínimo 170px */
+  .categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 16px;
+  }
+
+  .categoria {
+    display: flex;
+    flex-direction: column;
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--texto);
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+    padding-bottom: 12px;
+  }
+
+  .categoria:hover {
+    outline: 2px solid var(--principal);
+  }
+
+  .nombre {
+    font-weight: 700;
+    padding: 10px 14px 0;
+  }
+
+  .cantidad {
+    color: var(--suave);
+    font-size: 0.9rem;
+    padding: 0 14px;
+  }
+</style>

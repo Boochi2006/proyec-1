@@ -1,0 +1,15 @@
+---
+// Destacados.astro · Sección con los productos marcados como destacados
+// Reutiliza la tarjeta de la semana 8.
+import ProductCard from "../ProductCard.astro";
+import { productos } from "../../data/productos.js";
+
+const destacados = productos.filter((p) => p.destacado);
+---
+
+<section class="seccion" id="destacados">
+  <h2>Productos destacados</h2>
+  <div class="grilla">
+    {destacados.map((producto) => <ProductCard {...producto} />)}
+  </div>
+</section>

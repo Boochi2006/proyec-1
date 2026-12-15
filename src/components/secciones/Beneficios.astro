@@ -1,0 +1,24 @@
+---
+// Beneficios.astro · Sección "¿Por qué comprar aquí?"
+// Los datos están en un arreglo: agregar un beneficio es agregar una línea.
+const beneficios = [
+  { icono: "🚚", titulo: "Envío gratis en Cuenca", texto: "En compras desde $50. Entrega en 24 a 48 horas." },
+  { icono: "🤝", titulo: "Directo del artesano", texto: "Cada pieza viene de talleres de Sígsig, Chordeleg y Gualaceo." },
+  { icono: "💳", titulo: "Paga como prefieras", texto: "Transferencia, tarjeta o efectivo contra entrega." },
+];
+---
+
+<section class="seccion" id="beneficios">
+  <h2>¿Por qué comprar en Tienda Austro?</h2>
+  <div class="beneficios">
+    {
+      beneficios.map((b) => (
+        <article class="beneficio">
+          <span class="icono" aria-hidden="true">{b.icono}</span>
+          <h3>{b.titulo}</h3>
+          <p>{b.texto}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

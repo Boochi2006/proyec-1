@@ -1,0 +1,107 @@
+---
+// Sidebar.astro · Barra lateral del catálogo (<aside>)
+// Contenido complementario: categorías, promoción y atención al cliente.
+import { productos, categorias, crearSlug } from "../data/productos.js";
+---
+
+<aside class="lateral" aria-label="Categorías y promociones">
+  <nav class="bloque" aria-label="Categorías">
+    <h2>Categorías</h2>
+    <ul>
+      {
+        categorias.map((cat) => (
+          <li>
+            <a href={`#${crearSlug(cat)}`}>
+              {cat}
+              <span class="cuenta">{productos.filter((p) => p.categoria === cat).length}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="bloque promo">
+    <h2>Envío gratis</h2>
+    <p>En Cuenca, por compras desde <strong>$50</strong>.</p>
+  </div>
+
+  <div class="bloque">
+    <h2>Atención</h2>
+    <p>Lunes a sábado<br />9:00 a 18:00</p>
+  </div>
+</aside>
+
+<style>
+  /* position: sticky → la barra lateral se queda visible al bajar */
+  .lateral {
+    position: sticky;
+    top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .bloque {
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    padding: 16px 18px;
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+  }
+
+  h2 {
+    font-size: 1.05rem;
+    margin: 0 0 10px;
+  }
+
+  p {
+    margin: 0;
+    color: var(--suave);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li a {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--texto);
+    text-decoration: none;
+  }
+
+  li a:hover {
+    background: var(--paja);
+    color: var(--principal);
+  }
+
+  .cuenta {
+    background: var(--paja);
+    color: var(--principal);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0 8px;
+    border-radius: 999px;
+  }
+
+  .promo {
+    background: var(--principal);
+  }
+
+  .promo h2,
+  .promo p,
+  .promo strong {
+    color: #fff;
+  }
+
+  /* En el celular la barra ya no es pegajosa: queda arriba del catálogo */
+  @media (max-width: 800px) {
+    .lateral {
+      position: static;
+    }
+  }
+</style>

@@ -1,0 +1,19 @@
+---
+// index.astro · Página de inicio → ruta "/"
+// SEMANA 9: la página se arma por SECCIONES. Cada sección es su propio
+// componente, así el archivo se lee como un índice de la página.
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/secciones/Hero.astro";
+import Destacados from "../components/secciones/Destacados.astro";
+import Categorias from "../components/secciones/Categorias.astro";
+import Beneficios from "../components/secciones/Beneficios.astro";
+import Llamado from "../components/secciones/Llamado.astro";
+---
+
+<Layout titulo="Inicio">
+  <Hero />
+  <Destacados />
+  <Categorias />
+  <Beneficios />
+  <Llamado />
+</Layout>
