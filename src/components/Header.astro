@@ -34,3 +34,64 @@ const enlaces = [
     </nav>
   </div>
 </header>
+
+<style>
+  .encabezado {
+    background: var(--tarjeta);
+    border-bottom: 1px solid var(--paja);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .barra {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--texto);
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+
+  .marca img {
+    border-radius: 10px;
+  }
+
+  .menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 8px;
+  }
+
+  .menu a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--texto);
+    font-weight: 600;
+  }
+
+  .menu a:hover {
+    background: var(--paja);
+  }
+
+  .menu a.activo {
+    background: var(--principal);
+    color: #fff;
+  }
+</style>
