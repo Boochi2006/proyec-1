@@ -1,20 +1,54 @@
-// categoria/[slug].astro · UNA plantilla → UNA página por categoría
-// /categoria/sombreros · /categoria/ceramica · /categoria/joyeria ...
-// Los corchetes [slug] dicen: "esta parte de la ruta cambia".
+---
 import Layout from "../../layouts/Layout.astro";
 import ProductCard from "../../components/ProductCard.astro";
 import Sidebar from "../../components/Sidebar.astro";
 import Migas from "../../components/Migas.astro";
 import { productos, categorias, crearSlug } from "../../data/productos.js";
 
-// getStaticPaths: le dice a Astro QUÉ páginas crear al compilar.
-// Devuelve una lista: cada elemento es una página.
 export function getStaticPaths() {
   return categorias.map((categoria) => ({
-    params: { slug: crearSlug(categoria) }, // lo que va en la URL
-    props: { categoria }, // datos que recibe la página
+    params: { slug: crearSlug(categoria) },
+    props: { categoria },
   }));
 }
 
 const { categoria } = Astro.props;
 const deEsta = productos.filter((p) => p.categoria === categoria);
+---
+
+<Layout titulo={categoria} descripcion={`Productos de ${categoria}`}>
+  <Migas pasos={[
+    { texto: "Inicio", href: "/" },
+    { texto: "Productos", href: "/productos" },
+    { texto: categoria }
+  ]} />
+
+  <div class="categoria">
+    <Sidebar />
+    <div class="principal">
+      <h1>{categoria}</h1>
+      <div class="grilla">
+        {deEsta.map((producto) => (
+          <ProductCard {...producto} />
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .categoria {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .principal {
+    min-width: 0;
+  }
+  @media (max-width: 800px) {
+    .categoria {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
