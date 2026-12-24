@@ -1,0 +1,31 @@
+---
+// src/pages/artesano/[slug].astro
+import Layout from "../../layouts/Layout.astro";
+import { artesanos } from "../../data/artesanos.js";
+
+export function getStaticPaths() {
+  return artesanos.map((a) => ({
+    params: { slug: a.slug },
+    props: { artesano: a },
+  }));
+}
+const { artesano } = Astro.props;
+---
+
+<Layout titulo={artesano.nombre}>
+  <section class="seccion">
+    <!-- Migas de pan -->
+    <nav class="migas" aria-label="Migas de pan">
+      <a href="/">Inicio</a> ›
+      <a href="/#artesanos">Artesanos</a> 
+      <span>{artesano.nombre}</span>
+    </nav>
+
+    <h1>{artesano.nombre}</h1>
+    <p><strong>Oficio:</strong> {artesano.oficio}</p>
+    <p><strong>Lugar:</strong> {artesano.lugar}</p>
+    <p>{artesano.historia}</p>
+
+    <a class="boton" href="/#artesanos">← Volver a Artesanos</a>
+  </section>
+</Layout>

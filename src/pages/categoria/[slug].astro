@@ -10,7 +10,7 @@ export function getStaticPaths() {
     params: { slug: crearSlug(categoria) },
     props: { categoria },
   }));
-
+}
 const { categoria } = Astro.props;
 const deEsta = productos.filter((p) => p.categoria === categoria);
 ---
@@ -26,11 +26,15 @@ const deEsta = productos.filter((p) => p.categoria === categoria);
     <Sidebar />
     <div class="principal">
       <h1>{categoria}</h1>
-      <div class="grilla">
-        {deEsta.map((producto) => (
-          <ProductCard {...producto} />
-        ))}
-      </div>
+      {deEsta.length === 0 ? (
+        <p>Todavía no hay productos en esta categoría.</p>
+      ) : (
+        <div class="grilla">
+          {deEsta.map((producto) => (
+            <ProductCard {...producto} />
+          ))}
+        </div>
+      )}
     </div>
   </div>
 </Layout>
@@ -44,6 +48,11 @@ const deEsta = productos.filter((p) => p.categoria === categoria);
   }
   .principal {
     min-width: 0;
+  }
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px;
   }
   @media (max-width: 800px) {
     .categoria {
