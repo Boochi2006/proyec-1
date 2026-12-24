@@ -1,0 +1,172 @@
+---
+// producto/[id].astro · UNA plantilla → UNA página por producto
+// /producto/1 · /producto/2 · ... · /producto/6
+import Layout from "../../layouts/Layout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Migas from "../../components/Migas.astro";
+import { productos, crearSlug } from "../../data/productos.js";
+
+export function getStaticPaths() {
+  return productos.map((producto, i) => ({
+    // OJO: los params SIEMPRE son texto → String(producto.id)
+    params: { id: String(producto.id) },
+    props: {
+      producto,
+      // Para navegar al anterior y al siguiente (null si no hay)
+      anterior: productos[i - 1] ?? null,
+      siguiente: productos[i + 1] ?? null,
+    },
+  }));
+}
+
+const { producto, anterior, siguiente } = Astro.props;
+const slugCategoria = crearSlug(producto.categoria);
+const sinIva = producto.precio / 1.15;
+
+// "Te puede interesar": otros productos, primero los de la misma categoría
+const relacionados = productos
+  .filter((p) => p.id !== producto.id)
+  .sort((a, b) => (b.categoria === producto.categoria) - (a.categoria === producto.categoria))
+  .slice(0, 3);
+---
+
+<Layout titulo={producto.nombre} descripcion={producto.descripcion}>
+  <Migas
+    pasos={[
+      { texto: "Inicio", href: "/" },
+      { texto: "Productos", href: "/productos" },
+      { texto: producto.categoria, href: `/categoria/${slugCategoria}` },
+      { texto: producto.nombre },
+    ]}
+  />
+
+  <article class="detalle seccion">
+    <img src={producto.imagen} alt={producto.nombre} width="400" height="300" />
+
+    <div class="info">
+      <a class="etiqueta" href={`/categoria/${slugCategoria}`}>{producto.categoria}</a>
+      <h1>{producto.nombre}</h1>
+      <p class="descripcion">{producto.descripcion}</p>
+      <p class="precio">${producto.precio.toFixed(2)}</p>
+      <p class="nota">Subtotal sin IVA: ${sinIva.toFixed(2)} · IVA 15 % incluido</p>
+      <button class="boton" type="button">Agregar al carrito</button>
+    </div>
+  </article>
+
+  <!-- Navegación secuencial: producto anterior y siguiente -->
+  <nav class="anterior-siguiente seccion" aria-label="Más productos">
+    {
+      anterior ? (
+        <a href={`/producto/${anterior.id}`} rel="prev">
+          <span>← Anterior</span>
+          <strong>{anterior.nombre}</strong>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      siguiente && (
+        <a class="derecha" href={`/producto/${siguiente.id}`} rel="next">
+          <span>Siguiente →</span>
+          <strong>{siguiente.nombre}</strong>
+        </a>
+      )
+    }
+  </nav>
+
+  <section class="seccion" id="relacionados">
+    <h2>Te puede interesar</h2>
+    <div class="grilla">
+      {relacionados.map((p) => <ProductCard {...p} />)}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Grid de 2 columnas: imagen | información. En el celular, 1 columna. */
+  .detalle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+  }
+
+  .detalle img {
+    border-radius: var(--radio);
+    width: 100%;
+  }
+
+  .etiqueta {
+    display: inline-block;
+    background: var(--paja);
+    color: var(--principal);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+
+  h1 {
+    margin: 10px 0 8px;
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  }
+
+  .descripcion {
+    color: var(--suave);
+  }
+
+  .precio {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--principal);
+    margin: 8px 0 0;
+  }
+
+  .nota {
+    color: var(--suave);
+    font-size: 0.9rem;
+    margin: 0 0 16px;
+  }
+
+  /* Flexbox: anterior a la izquierda, siguiente a la derecha */
+  .anterior-siguiente {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .anterior-siguiente a {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--texto);
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    padding: 12px 16px;
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+    max-width: 48%;
+  }
+
+  .anterior-siguiente a span {
+    color: var(--principal);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .derecha {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  @media (max-width: 700px) {
+    .detalle {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

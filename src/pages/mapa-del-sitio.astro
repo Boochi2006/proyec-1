@@ -1,0 +1,59 @@
+---
+// src/pages/mapa-del-sitio.astro
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+import { productos, categorias, crearSlug } from "../data/productos.js";
+import { artesanos } from "../data/artesanos.js";
+---
+
+<Layout titulo="Mapa del sitio" descripcion="Todas las páginas de Tienda Austro">
+  <Migas pasos={[
+    { texto: "Inicio", href: "/" },
+    { texto: "Mapa del sitio" }
+  ]} />
+
+  <h1>Mapa del sitio</h1>
+
+  <section>
+    <h2>Páginas principales</h2>
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/productos">Productos</a></li>
+      <li><a href="/nosotros">Nosotros</a></li>
+      <li><a href="/contacto">Contacto</a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Categorías</h2>
+    <ul>
+      {categorias.map((cat) => (
+        <li>
+          <a href={`/categoria/${crearSlug(cat)}`}>{cat}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Productos ({productos.length})</h2>
+    <ul>
+      {productos.map((p) => (
+        <li>
+          <a href={`/producto/${crearSlug(p.nombre)}`}>{p.nombre}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Artesanos ({artesanos.length})</h2>
+    <ul>
+      {artesanos.map((a) => (
+        <li>
+          <a href={`/artesano/${a.slug}`}>{a.nombre}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

@@ -1,15 +1,11 @@
 ---
 // Header.astro · Encabezado con logo y menú de navegación
-// Astro.url.pathname nos dice en qué página estamos,
-// así marcamos el enlace activo sin escribirlo a mano.
+// Semana 8: enlace activo · Semana 10: menú desde navegacion.js
+// y botón para abrir/cerrar el menú en el celular.
+import { menuPrincipal, esActivo } from "../data/navegacion.js";
+
 // replace quita la "/" final: "/productos/" → "/productos" ("/" queda igual)
 const rutaActual = Astro.url.pathname.replace(/(.)\/$/, "$1");
-
-const enlaces = [
-  { texto: "Inicio", href: "/" },
-  { texto: "Productos", href: "/productos" },
-  { texto: "Nosotros", href: "/nosotros" },
-];
 ---
 
 <header class="encabezado">
@@ -19,38 +15,59 @@ const enlaces = [
       <span>Tienda Austro</span>
     </a>
 
+    <!-- Botón "hamburguesa": solo se ve en el celular.
+         aria-expanded le dice al lector de pantalla si el menú está abierto. -->
+    <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span class="icono-menu" aria-hidden="true"></span>
+      Menú
+    </button>
+
     <nav aria-label="Principal">
-      <ul class="menu">
+      <ul class="menu" id="menu-principal">
         {
-          enlaces.map((enlace) => (
-            <li>
-              <a href={enlace.href} class={rutaActual === enlace.href ? "activo" : ""}>
-                {enlace.texto}
-              </a>
-            </li>
-          ))
+          menuPrincipal.map((enlace) => {
+            const activo = esActivo(enlace.href, rutaActual);
+            return (
+              <li>
+                <a href={enlace.href} class={activo ? "activo" : ""} aria-current={activo ? "page" : undefined}>
+                  {enlace.texto}
+                </a>
+              </li>
+            );
+          })
         }
       </ul>
     </nav>
   </div>
 </header>
 
+<!-- Un poquito de JavaScript: al pulsar el botón, se abre o se cierra el menú -->
+<script>
+  const boton = document.querySelector(".boton-menu");
+  const menu = document.querySelector("#menu-principal");
+
+  boton?.addEventListener("click", () => {
+    const abierto = boton.getAttribute("aria-expanded") === "true";
+    boton.setAttribute("aria-expanded", String(!abierto));
+    menu?.classList.toggle("abierto", !abierto);
+  });
+</script>
+
+<!-- Estilos con alcance (scoped): solo afectan a ESTE componente -->
 <style>
   .encabezado {
-    background: var(--tarjeta);
-    border-bottom: 1px solid var(--paja);
-    position: sticky;
-    top: 0;
-    z-index: 10;
+    background: var(--oscuro);
+    color: #fff;
   }
 
+  /* Flexbox: logo a la izquierda, menú a la derecha */
   .barra {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 12px 20px;
+    padding: 14px 20px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 16px;
     flex-wrap: wrap;
   }
@@ -59,39 +76,79 @@ const enlaces = [
     display: flex;
     align-items: center;
     gap: 10px;
+    color: #fff;
     text-decoration: none;
-    color: var(--texto);
-    font-weight: 700;
-    font-size: 1.2rem;
-  }
-
-  .marca img {
-    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1.25rem;
   }
 
   .menu {
+    display: flex;
+    gap: 8px;
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    gap: 8px;
   }
 
   .menu a {
     display: block;
-    padding: 8px 14px;
-    border-radius: 999px;
+    color: var(--paja);
     text-decoration: none;
-    color: var(--texto);
-    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
   }
 
-  .menu a:hover {
-    background: var(--paja);
-  }
-
+  .menu a:hover,
   .menu a.activo {
     background: var(--principal);
     color: #fff;
+  }
+
+  /* En PC el botón no se ve */
+  .boton-menu {
+    display: none;
+  }
+
+  /* ---------- Celular ---------- */
+  @media (max-width: 700px) {
+    .boton-menu {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: #fff;
+      border: 2px solid var(--paja);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Tres rayitas dibujadas con bordes y sombras */
+    .icono-menu {
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      box-shadow:
+        0 -6px 0 currentColor,
+        0 6px 0 currentColor;
+    }
+
+    /* El nav ocupa toda la fila de abajo */
+    nav {
+      flex-basis: 100%;
+    }
+
+    /* Menú cerrado: oculto. Abierto: en columna. */
+    .menu {
+      display: none;
+      flex-direction: column;
+      padding-top: 8px;
+    }
+
+    .menu.abierto {
+      display: flex;
+    }
   }
 </style>

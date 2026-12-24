@@ -1,0 +1,43 @@
+---
+// Artesanos.astro · Sección "Nuestros artesanos" del inicio
+import { artesanos } from "../../data/artesanos.js";
+---
+
+<section class="seccion" id="artesanos">
+  <h2>Nuestros artesanos</h2>
+  <div class="grilla">
+    {artesanos.map((a) => (
+      <article class="artesano-card">
+        <h3>{a.nombre}</h3>
+        <p class="oficio">{a.oficio}</p>
+        <p class="lugar">{a.lugar}</p>
+        <a class="boton" href={`/artesano/${a.slug}`}>Conocer más</a>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .artesano-card {
+    background: var(--tarjeta);
+    border-radius: var(--radio);
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(46, 42, 38, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .oficio {
+    color: var(--principal);
+    font-weight: 700;
+    margin: 0;
+  }
+  .lugar {
+    color: var(--suave);
+    margin: 0;
+  }
+  .artesano-card .boton {
+    margin-top: 10px;
+    align-self: flex-start;
+  }
+</style>

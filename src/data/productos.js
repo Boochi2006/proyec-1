@@ -62,7 +62,7 @@ export const productos = [
     descripcion: "Bolso tejido, resistente y perfecto para el mercado.",
     destacado: false,
   },
-  // === 3 productos nuevos ===
+  // === 3 productos nuevos (Semana 8/9) ===
   {
     id: 7,
     nombre: "Canasta de mimbre",
@@ -90,7 +90,27 @@ export const productos = [
     descripcion: "Poncho de lana gruesa, cálido y tradicional de la sierra.",
     destacado: false,
   },
+  // === 2 productos nuevos (Semana 10) ===
+  {
+    id: 10,
+    nombre: "Cinta tejida",
+    categoria: "Textiles",
+    precio: 12.0,
+    imagen: "/img/poncho.svg",
+    descripcion: "Cinta tejida a mano con hilos de colores del Austro.",
+    destacado: false,
+  },
+  {
+    id: 11,
+    nombre: "Plato decorativo",
+    categoria: "Cerámica",
+    precio: 20.0,
+    imagen: "/img/jarron.svg",
+    descripcion: "Plato de cerámica pintado a mano con motivos tradicionales.",
+    destacado: false,
+  },
 ];
+
 // Convierte un texto en un "slug" para usarlo como id o ruta:
 // "Cerámica" → "ceramica" · "Joyería" → "joyeria"
 export function crearSlug(texto) {

@@ -4,6 +4,7 @@
 import Layout from "../layouts/Layout.astro";
 import ProductCard from "../components/ProductCard.astro";
 import Sidebar from "../components/Sidebar.astro";
+import Migas from "../components/Migas.astro";
 import { productos, categorias, crearSlug } from "../data/productos.js";
 ---
 
@@ -14,23 +15,23 @@ import { productos, categorias, crearSlug } from "../data/productos.js";
       <p class="contador">Mostrando {productos.length} productos en {categorias.length} categorías</p>
     </header>
 
+    <Migas pasos={[{ texto: "Inicio", href: "/" }, { texto: "Productos" }]} />
+
     <Sidebar />
 
     <div class="principal">
-      {
-        categorias.map((cat) => (
-          <section class="seccion" id={crearSlug(cat)}>
-            <h2>{cat}</h2>
-            <div class="grilla">
-              {productos
-                .filter((p) => p.categoria === cat)
-                .map((producto) => (
-                  <ProductCard {...producto} />
-                ))}
-            </div>
-          </section>
-        ))
-      }
+      {categorias.map((cat) => (
+        <section class="seccion" id={crearSlug(cat)}>
+          <h2>{cat}</h2>
+          <div class="grilla">
+            {productos
+              .filter((p) => p.categoria === cat)
+              .map((producto) => (
+                <ProductCard {...producto} />
+              ))}
+          </div>
+        </section>
+      ))}
     </div>
   </div>
 </Layout>
@@ -76,7 +77,6 @@ import { productos, categorias, crearSlug } from "../data/productos.js";
         "titulo"
         "lateral"
         "principal";
-      row-gap: 24px;
     }
   }
 </style>

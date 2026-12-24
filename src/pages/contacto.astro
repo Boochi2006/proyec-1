@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+---
+
+<Layout titulo="Contacto" descripcion="Escríbenos o visítanos en Cuenca">
+  <Migas pasos={[
+    { texto: "Inicio", href: "/" },
+    { texto: "Contacto" }
+  ]} />
+
+  <h1>Contacto</h1>
+  <p>¿Tienes dudas sobre un pedido o un producto? Escríbenos o visítanos en Cuenca.</p>
+
+  <ul>
+    <li><strong>Dirección:</strong> Centro histórico, Cuenca, Ecuador</li>
+    <li><strong>Teléfono:</strong> +593 7 000-0000</li>
+    <li><strong>Correo:</strong> hola@tiendaaustro.ec</li>
+  </ul>
+</Layout>

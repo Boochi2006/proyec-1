@@ -1,0 +1,20 @@
+// categoria/[slug].astro · UNA plantilla → UNA página por categoría
+// /categoria/sombreros · /categoria/ceramica · /categoria/joyeria ...
+// Los corchetes [slug] dicen: "esta parte de la ruta cambia".
+import Layout from "../../layouts/Layout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Sidebar from "../../components/Sidebar.astro";
+import Migas from "../../components/Migas.astro";
+import { productos, categorias, crearSlug } from "../../data/productos.js";
+
+// getStaticPaths: le dice a Astro QUÉ páginas crear al compilar.
+// Devuelve una lista: cada elemento es una página.
+export function getStaticPaths() {
+  return categorias.map((categoria) => ({
+    params: { slug: crearSlug(categoria) }, // lo que va en la URL
+    props: { categoria }, // datos que recibe la página
+  }));
+}
+
+const { categoria } = Astro.props;
+const deEsta = productos.filter((p) => p.categoria === categoria);

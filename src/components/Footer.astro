@@ -1,10 +1,101 @@
 ---
-// Footer.astro · Pie de página
-// Se puede usar JavaScript en el frontmatter: aquí calculamos el año.
+// Footer.astro · Pie de página con 3 columnas en Grid
+import { menuPrincipal } from "../data/navegacion.js";
+import { categorias, crearSlug } from "../data/productos.js";
+
 const anio = new Date().getFullYear();
 ---
 
 <footer class="pie">
-  <p>Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca</p>
-  <p>&copy; {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano</p>
+  <div class="pie-grid">
+    <!-- Columna 1: Tienda (menú principal) -->
+    <div class="pie-columna">
+      <h3>Tienda</h3>
+      <ul>
+        {menuPrincipal.map((enlace) => (
+          <li><a href={enlace.href}>{enlace.texto}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Columna 2: Categorías -->
+    <div class="pie-columna">
+      <h3>Categorías</h3>
+      <ul>
+        {categorias.map((cat) => (
+          <li><a href={`/categoria/${crearSlug(cat)}`}>{cat}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Columna 3: Datos de la tienda -->
+    <div class="pie-columna">
+      <h3>Tienda Austro</h3>
+      <p>Artesanías de Cuenca y del Austro ecuatoriano.</p>
+      <p>Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca</p>
+    </div>
+  </div>
+
+  <p class="pie-creditos">
+    &copy; {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano
+  </p>
 </footer>
+
+<style>
+  .pie {
+    background: var(--oscuro);
+    color: var(--paja);
+    padding: 36px 20px 20px;
+    margin-top: 40px;
+  }
+
+  .pie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    max-width: 1100px;
+    margin: 0 auto 24px;
+  }
+
+  .pie-columna h3 {
+    margin: 0 0 12px;
+    color: #fff;
+    font-size: 1.05rem;
+  }
+
+  .pie-columna ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .pie-columna li {
+    margin-bottom: 6px;
+  }
+
+  .pie-columna a {
+    color: var(--paja);
+    text-decoration: none;
+  }
+
+  .pie-columna a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  .pie-columna p {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+    color: var(--paja);
+  }
+
+  .pie-creditos {
+    text-align: center;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(246, 231, 200, 0.25);
+    padding-top: 16px;
+    margin: 0;
+    max-width: 1100px;
+    margin-inline: auto;
+  }
+</style>
