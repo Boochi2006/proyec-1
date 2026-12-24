@@ -10,7 +10,6 @@ export function getStaticPaths() {
     params: { slug: crearSlug(categoria) },
     props: { categoria },
   }));
-}
 
 const { categoria } = Astro.props;
 const deEsta = productos.filter((p) => p.categoria === categoria);
